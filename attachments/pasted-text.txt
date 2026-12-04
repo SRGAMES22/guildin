@@ -1,0 +1,29 @@
+Atue como um Engenheiro Full-Stack e UI/UX Designer Mobile-First. Crie a especificação e a base completa de um clone do LinkedIn Full Stack com temática **Dark Fantasy, Jogos e Cultura Geek** (**GuildIn**), otimizado rigorosamente para **celulares pequenos (a partir de 320px)** até Desktop.
+
+### 1. Stack Full Stack (No Puro)
+* **Front-end / Rotas:** Next.js e componentes em React (com Tailwind CSS estritamente Mobile-First).
+* **Módulo / Visão Reativa:** Vue.js (com Tailwind CSS) para uma seção interativa dedicada (ex.: painel de *Quests/Vagas* com filtros ou *Árvore de Habilidades*).
+* **Back-end (API REST):** Express em Node.js com rotas para listar/criar/reagir/comentar posts, listar/filtrar quests e consultar/atualizar perfil do herói.
+* **Banco de Dados (Dados Fictícios):** Banco leve local (ex.: SQLite em arquivo `.db` ou persistência em JSON/arquivo local via API Express), populado com dados fictícios realistas para rodar localmente sem dependência externa.
+
+### 2. Paleta Dark Fantasy
+* **Fundo:** `#0A0A0F` (preto/obsidiana) e `#12121A` (cards/containers).
+* **Bordas:** `#2A1E3D` (roxo escuro sutil).
+* **Primária:** `#8B5CF6` (roxo arcano).
+* **Secundária:** `#22D3EE` (ciano etéreo para XP, links e destaques).
+* **Acento:** `#FACC15` (amarelo dourado para conquistas, raridade e ações de destaque).
+
+### 3. Otimização para Celulares Pequenos (320px – 375px)
+* **Mobile (< 768px):**
+  * Header compacto com avatar, busca enxuta e mensagens.
+  * Feed *edge-to-edge* (`w-full`, `rounded-none`, `border-x-0`, `px-3`) para ganhar espaço útil em telas estreitas.
+  * `overflow-x-hidden`, `min-w-0`, `break-words` e mídia/código com `max-w-full` para eliminar rolagem horizontal.
+  * Botões com área de toque mínima de `44x44px` (`min-h-11 min-w-11`), sem depender de `:hover` para abrir reações (Honrar, Magia, Épico, Apoiar).
+  * Barra inferior fixa (`fixed bottom-0 inset-x-0`) com atalhos principais (*Taverna*, *Guilda*, *Quests*, *Oráculo*, *Perfil*).
+* **Desktop (≥ 1024px):**
+  * Layout de 3 colunas centralizado: Resumo do Herói, Feed da Taverna e Crônicas do Reino / Sugestões.
+
+### 4. Fluxo Full Stack Obrigatório
+* **Taverna (Feed):** Criar post (enviando `POST` para o Express salvar no banco fictício), buscar/filtrar posts, reagir (`PATCH`/`POST` persistindo contadores) e comentar.
+* **Quests:** Buscar vagas/contratos no back-end via filtros de nível/área e candidatar-se.
+* **Perfil do Herói:** Carregar dados do banco (bio/Lore, projetos em destaque, experiências e habilidades com endosso `+1` persistido).
